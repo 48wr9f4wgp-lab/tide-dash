@@ -2,63 +2,168 @@
   "areas": {
     "0820200": {
       "name": "日立市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0821500": {
       "name": "北茨城市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0822100": {
       "name": "ひたちなか市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0822200": {
       "name": "鹿嶋市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0823200": {
       "name": "神栖市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0830900": {
       "name": "大洗町",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1220200": {
       "name": "銚子市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1220500": {
       "name": "館山市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1220600": {
       "name": "木更津市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1221500": {
       "name": "旭市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1221800": {
       "name": "勝浦市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1222300": {
       "name": "鴨川市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1222600": {
       "name": "富津市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1223400": {
       "name": "南房総市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1240300": {
       "name": "九十九里町",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1410012": {
       "name": "横浜市南部",
@@ -98,14 +203,7 @@
     },
     "1521200": {
       "name": "村上市",
-      "warnings": [
-        {
-          "code": "16",
-          "name": "波浪注意報",
-          "severity": 2,
-          "status": "継続"
-        }
-      ]
+      "warnings": []
     },
     "1521600": {
       "name": "糸魚川市",
@@ -117,14 +215,7 @@
     },
     "1522400": {
       "name": "佐渡市",
-      "warnings": [
-        {
-          "code": "16",
-          "name": "波浪注意報",
-          "severity": 2,
-          "status": "継続"
-        }
-      ]
+      "warnings": []
     },
     "1530700": {
       "name": "聖籠町",
@@ -179,7 +270,7 @@
       "warnings": []
     }
   },
-  "generatedAt": "2026-12-01T20:21:58Z",
+  "generatedAt": "2026-12-02T16:18:41Z",
   "policy": {
     "aggregateCurrentState": true,
     "clientRelevantWarningCodes": [
@@ -198,14 +289,14 @@
   "schemaVersion": 2,
   "source": {
     "agency": "気象庁",
-    "atomUpdated": "2026-12-01T20:20:52Z",
+    "atomUpdated": "2026-12-02T16:10:54Z",
     "controlTitle": "気象警報・注意報（Ｒ０６）（集約通報）",
-    "entryURL": "https://www.data.jma.go.jp/developer/xml/data/20261201202054_0_VPWS50_010000.xml",
+    "entryURL": "https://www.data.jma.go.jp/developer/xml/data/20261202161055_0_VPWS50_010000.xml",
     "feedURL": "https://www.data.jma.go.jp/developer/xml/feed/regular_l.xml",
     "kind": "JMA Pull disaster XML",
     "product": "VPWS50",
     "publishingOffice": "気象庁",
-    "reportDatetime": "2026-12-02T05:20:00+09:00"
+    "reportDatetime": "2026-12-03T01:10:00+09:00"
   },
   "targetAreaCount": 41
 }
