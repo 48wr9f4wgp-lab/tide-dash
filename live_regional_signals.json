@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T11:31:54+00:00",
+  "generatedAt": "2026-12-04T10:40:56+00:00",
   "policy": {
     "officialSourcesOnly": true,
     "absoluteCatchProbability": false,
@@ -28,12 +28,6 @@
             "boats": 17,
             "kg": 1182.0,
             "cpueKgPerBoat": 69.5
-          },
-          {
-            "date": "2026-12-01",
-            "boats": 17,
-            "kg": 845.0,
-            "cpueKgPerBoat": 49.7
           }
         ],
         "rankingEffect": "none",
