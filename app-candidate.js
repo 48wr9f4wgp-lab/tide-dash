@@ -1,5 +1,5 @@
 // TIDE DASH | Fishing field dashboard
-const APP_VERSION="0.20.0-dev.33";
+const APP_VERSION="0.20.0-dev.34";
 const PLAN_DAYS=7;
 const C={
   refresh:30,
@@ -1722,41 +1722,61 @@ function fieldLarge(w,t,wp,tideRef,snapshot,guideURL,err){
     ...(Number.isFinite(tideRef?.distanceKm)&&tideRef.distanceKm>=C.tideRefCautionKm?["潮位は離れた基準点の参考値"]:[])]);
   if(active){w.addSpacer(2);bulletin();}
   w.addSpacer(tight?3:5);
-  const heading=row(w);txt(heading,"釣行予報",tight?19:22,ink,true);heading.addSpacer();if(wp?.weatherMeta?.cacheState==="fallback"){txt(heading,"保存予報",11,C.t.warn);heading.addSpacer(5);}txt(heading,"7日間を見る ›",13,aqua,true);
-  heading.url=tripLink(snapshot?.id);
-  const table=w.addStack();table.layoutVertically();table.cornerRadius=9;table.backgroundColor=new Color(base);table.setPadding(2,8,2,8);
-  const fixed=(r,width)=>{const box=r.addStack();box.size=new Size(width,0);return box;};
-  function forecastRow(d){
-    const r=row(table),z=tight?14:17,pad=tight?4:width>=410?9:6; r.setPadding(d?pad:2,0,d?pad:2,0);
-    const cell=(n,title,col,bold=false)=>txt(fixed(r,n),title,d?z:11,col,bold);
-    cell(tight?66:79,d?planDayLabel(d.key).replace("（"," ").replace("）",""):"日付",d?ink:dim,Boolean(d));
-    cell(tight?34:43,d?d.cycle:"潮",d?aqua:dim,Boolean(d));
-    const sky=txt(r,d?d.sky:"天気",d?z:11,d?ink:dim,Boolean(d));sky.lineLimit=d?2:1;
-    r.addSpacer();txt(r,d?(Number.isFinite(d.rain)?Math.round(d.rain)+"%":"—"):"最大降水確率",d?z:11,d?ink:dim,Boolean(d));
-    if(d)r.url=tripLink(snapshot?.id,d.key);
-  }
-  forecastRow(null);
+  // Give each date one reading group. The tide cycle belongs under the date;
+  // the probability stays next to the weather even on wider widgets.
+  const short=width<=375||(width<=390&&Boolean(b)&&issues.length>0),room=width>=410&&!b&&!issues.length;
+  const header=row(w);txt(header,"釣行予報",short?18:20,ink,true);header.addSpacer();
+  if([wp?.weatherMeta,wp?.marineMeta].some(p=>p?.cacheState==="fallback")){txt(header,"保存予報",11,C.t.warn,true);header.addSpacer(6);}
+  txt(header,"7日間 ›",14,aqua,true);header.url=tripLink(snapshot?.id);
+  txt(w,"降水確率・風速・波高は日内最大",short?10:11,dim);
+  w.addSpacer(short?3:5);
+  const table=w.addStack();table.layoutVertically();table.cornerRadius=10;table.backgroundColor=new Color(base);
+  const forecast=(d)=>{
+    const r=row(table),pad=tight&&b&&issues.length?1:room?9:short?3:5;
+    r.setPadding(pad,short?8:12,pad,short?8:12);
+    const date=r.addStack();date.layoutVertically();date.size=new Size(tight?60:short?73:86,0);
+    const day=row(date);txt(day,planDayLabel(d.key).replace("（"," ").replace("）",""),short?15:18,ink,true);day.addSpacer();
+    const tide=row(date);txt(tide,d.cycle,short?12:13,aqua);tide.addSpacer();
+    r.addSpacer(short?7:12);
+    const conditions=r.addStack();conditions.layoutVertically();conditions.size=new Size(tight?68:width<=375?91:108,0);
+    const sky=row(conditions),long=d.sky.length>=7;
+    const desc=txt(sky,d.sky,long?(tight?11:width<=375?12:14):short?16:19,ink,true);desc.lineLimit=2;sky.addSpacer();
+    const rain=row(conditions);txt(rain,"降水",short?10:12,dim);rain.addSpacer(3);
+    txt(rain,Number.isFinite(d.rain)?Math.round(d.rain)+"%":"—",short?12:14,"#D8EAF2");rain.addSpacer();
+    r.addSpacer(5);r.addSpacer();
+    const sea=r.addStack();sea.layoutVertically();
+    for(const [label,num,unit] of [["風",d.wind,"m/s"],["波",d.wave,"m"]]){
+      const part=row(sea);txt(part,label,short?11:12,dim);part.addSpacer(4);
+      txt(part,Number.isFinite(num)?f1(num)+" "+unit:"—",short?12:14,ink);
+      part.addSpacer();
+    }
+    r.url=tripLink(snapshot?.id,d.key);
+  };
   for(const [i,d] of tripWeek(t,wp).slice(1,4).entries()){
-    if(i){const rule=table.addStack();rule.size=new Size(0,1);rule.backgroundColor=new Color("#385567");rule.addSpacer();}
-    forecastRow(d);
+    if(i){const rule=table.addStack();rule.size=new Size(0,1);rule.backgroundColor=new Color("#395767");rule.addSpacer();}
+    forecast(d);
   }
-  w.addSpacer(tight?4:7);
-  const next=tideEventSummary(t),state=tideRead(t),view=state.deltaCm==null?"潮位不明":state.kind==="turning"?state.compactLabel:state.deltaCm>0?"上げ潮":state.deltaCm<0?"下げ潮":"変化なし";
-  const tide=row(w);txt(tide,view,tight?14:16,ink,true);tide.addSpacer(8);
-  txt(tide,next.title+" "+next.value,tight?12:15,dim,true);tide.addSpacer();
-  txt(tide,"潮グラフ ›",12,aqua,true);const chartBase=scriptURL("chart");
-  if(chartBase)tide.url=chartBase+(snapshot?.id?"&snapshot="+encodeURIComponent(snapshot.id):"");
-  w.addSpacer(3);const meta=row(w);txt(meta,"海況  "+fieldForecastLabel(wp),11,dim,true);meta.addSpacer();
+  w.addSpacer(short?4:8);
+  const next=tideEventSummary(t),tiderow=row(w);
+  txt(tiderow,next.title,short?12:14,dim);tiderow.addSpacer(6);
+  txt(tiderow,next.value,short?16:19,ink,true);tiderow.addSpacer();
+  txt(tiderow,"潮グラフ ›",12,aqua,true);const chartBase=scriptURL("chart");
+  if(chartBase)tiderow.url=chartBase+(snapshot?.id?"&snapshot="+encodeURIComponent(snapshot.id):"");
+  w.addSpacer(short?2:4);
+  const c=wp?.current,meta=row(w);txt(meta,"海況  "+fieldForecastLabel(wp),11,dim,true);meta.addSpacer();
   txt(meta,"詳細 ›",12,aqua,true);if(guideURL)meta.url=guideURL;
-  const c=wp?.current,metrics=row(w);
-  for(const [i,[title,value,unit]] of [["風速",c?.wind,"m/s"],["突風",c?.windGust,"m/s"],["波高",c?.wave,"m"]].entries()){
-    if(i)metrics.addSpacer();const item=row(metrics);txt(item,title,11,dim);item.addSpacer(3);
-    txt(item,Number.isFinite(value)?f1(value):"—",tight?14:17,ink,true);
-    if(Number.isFinite(value)){item.addSpacer(1);txt(item,unit,10,dim);}
+  if(!(tight&&b&&issues.length)){
+    const metrics=row(w);
+    for(const [i,[title,value,unit]] of [["風",c?.wind,"m/s"],["突風",c?.windGust,"m/s"],["波",c?.wave,"m"]].entries()){
+      if(i)metrics.addSpacer();const item=row(metrics);txt(item,title,short?11:12,dim);item.addSpacer(4);
+      txt(item,Number.isFinite(value)?f1(value):"—",short?14:16,ink,true);
+      if(Number.isFinite(value)){item.addSpacer(2);txt(item,unit,short?10:11,dim);}
+    }
+    if(guideURL)metrics.url=guideURL;
   }
-  if(guideURL)metrics.url=guideURL;
   if(b&&!active){w.addSpacer(2);bulletin();}
   if(issues.length){const note=txt(w,"※ "+issues[0]+(issues.length>1?" ほか"+(issues.length-1)+"件":""),11,C.t.warn);if(guideURL)note.url=guideURL;}
+  w.addSpacer(); // Anchor the location and first date at the top.
   return w;
 }
 function widget(t,wp,S,badge,badgeColor,err=null,distanceKm=null,locationState="current",tideRef=null){
