@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "stableVersion": "0.12.0",
+  "stableURL": "https://raw.githubusercontent.com/48wr9f4wgp-lab/tide-dash/main/app-stable.js",
+  "candidateVersion": "0.20.0-dev.33",
+  "candidateURL": "https://raw.githubusercontent.com/48wr9f4wgp-lab/tide-dash/6a7a1a7433bc48777f2c2b059ae3c98fce1022a6/app-candidate.js",
+  "candidateEnabled": true,
+  "updatedAt": "2026-12-08",
+  "candidateSourceCommit": "6a7a1a7433bc48777f2c2b059ae3c98fce1022a6",
+  "candidateSHA256": "4cdb3316533fa5b42c91f043e8fb8d643ff4c4c268c949099883f940f2034427",
+  "validationStatus": "AUTOMATED_PASS_DEVICE_PENDING",
+  "previousCandidateVersion": "0.20.0-dev.32",
+  "rollbackManifestPath": "deployments/rollback-v0.20.0-dev.32.json"
+}
