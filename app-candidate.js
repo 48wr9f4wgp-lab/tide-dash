@@ -1,5 +1,6 @@
 // TIDE DASH | Fishing field dashboard
-const APP_VERSION="0.20.0-dev.31";
+const APP_VERSION="0.20.0-dev.32";
+const PLAN_DAYS=7;
 const C={
   refresh:30,
   cache:"TideDashCacheV09",
@@ -960,10 +961,10 @@ function splitTideSeries(series,step=15){
   }
   finish();return segments;
 }
-function assembleTide(all,now){
+function assembleTide(all,now,allowMissingToday=false){
   const days=[-1,0,1,2].map(offset=>({offset,day:all.get(dateKey(addDay(now,offset)))}));
   const today=days[1].day;
-  if(!today)throw Error(`JMA tide data missing for ${dateKey(now)}`);
+  if(!today&&!allowMissingToday)throw Error(`JMA tide data missing for ${dateKey(now)}`);
   const hourly=days.flatMap(({offset,day})=>absHourly(day,offset*1440));
   const events=days.flatMap(({offset,day})=>(day?.events||[]).map(e=>({...e,absoluteMinute:offset*1440+e.minute})));
   events.sort((a,b)=>a.absoluteMinute-b.absoluteMinute);
@@ -985,11 +986,15 @@ function assembleTide(all,now){
     source:"JMA",kind:"astronomical_prediction",unit:"cm",method:"hourly_linear_interpolation"};
 }
 async function tide(now,S){
-  const years=[...new Set([-1,0,1,2].map(n=>Number(dateKey(addDay(now,n)).slice(0,4))))];
+  const years=[...new Set([-1,0,1,2,PLAN_DAYS-1].map(n=>Number(dateKey(addDay(now,n)).slice(0,4))))];
   // Keep the current year's valid data when a neighboring year's file is unavailable.
   const maps=await Promise.all(years.map(y=>annual(y,S).catch(()=>new Map()))),all=new Map();
   for(const map of maps)for(const [k,v] of map)all.set(k,v);
-  return assembleTide(all,now);
+  const t=assembleTide(all,now,true);
+  // Keep only original event rows belonging to the week; a missing annual file is not an eventless day.
+  t.planTides=Object.fromEntries(Array.from({length:PLAN_DAYS},(_,i)=>all.get(dateKey(addDay(now,i)))).filter(Boolean)
+    .map(d=>[d.key,{code:d.code,events:d.events}]));
+  return t;
 }
 function tideRead(t){
   const unknown={label:"判定不可",deltaCm:null,from:null,to:null,meaning:"隣接する毎時潮位予測が不足"};
@@ -1023,12 +1028,12 @@ function shortHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCode
 function forecastRequest(kind,S){
   if(![S?.lat,S?.lon].every(Number.isFinite)||Math.abs(S.lat)>90||Math.abs(S.lon)>180)throw Error("invalid forecast location");
   const units=kind==="weather"?{
-    temperature_2m:"°C",precipitation:"mm",weather_code:"wmo code",wind_speed_10m:"m/s",wind_direction_10m:"°",wind_gusts_10m:"m/s"
+    temperature_2m:"°C",precipitation:"mm",precipitation_probability:"%",weather_code:"wmo code",wind_speed_10m:"m/s",wind_direction_10m:"°",wind_gusts_10m:"m/s"
   }:{wave_height:"m",wave_direction:"°",wave_period:"s",wave_peak_period:"s",swell_wave_height:"m",swell_wave_direction:"°",swell_wave_period:"s",swell_wave_peak_period:"s",sea_surface_temperature:"°C",ocean_current_velocity:"km/h",ocean_current_direction:"°"};
   if(!["weather","marine"].includes(kind))throw Error("invalid forecast kind");
   const base=kind==="weather"?"https://api.open-meteo.com/v1/forecast":"https://marine-api.open-meteo.com/v1/marine";
-  const query=`latitude=${S.lat}&longitude=${S.lon}&hourly=${Object.keys(units).join(",")}&timezone=Asia%2FTokyo&forecast_days=2`;
-  const options=kind==="weather"?"&daily=sunrise,sunset&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm":"&length_unit=metric&cell_selection=sea";
+  const query=`latitude=${S.lat}&longitude=${S.lon}&hourly=${Object.keys(units).join(",")}&timezone=Asia%2FTokyo&forecast_days=${PLAN_DAYS}`;
+  const options=kind==="weather"?"&daily=sunrise,sunset,weather_code,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm":"&daily=wave_height_max&length_unit=metric&cell_selection=sea";
   const url=`${base}?${query}${options}`,identity=JSON.stringify({schema:2,kind,url,units});
   const key=`forecast_v2_${kind}_${String(S.lat)}_${String(S.lon)}_${shortHash(identity)}`;
   return{kind,url,identity,key,units,lat:S.lat,lon:S.lon};
@@ -1037,6 +1042,7 @@ function forecastValue(o,name,index,unit){
   if(index<0||o?.hourly_units?.[name]!==unit)return null;
   const v=o?.hourly?.[name]?.[index];
   if(!Number.isFinite(v))return null;
+  if(name==="precipitation_probability"&&(v<0||v>100))return null;
   if(/direction/.test(name)&&(v<0||v>360))return null;
   if(["wind_speed_10m","wind_gusts_10m","precipitation","wave_height","wave_period","wave_peak_period","swell_wave_height","swell_wave_period","swell_wave_peak_period","ocean_current_velocity"].includes(name)&&v<0)return null;
   return v;
@@ -1380,7 +1386,7 @@ function largeGraph(t,width=650,height=324,wp=null){
     c.addPath(p);c.setStrokeColor(new Color(C.t.a,.95));c.setLineWidth(4.5);c.strokePath();
   }
   const nowX=X(t.nowMin);line(nowX,T,nowX,bottom,C.t.fg,.95,2.5);
-  label("今",Math.max(L,Math.min(L+W-36,nowX-18)),T-26,36,22,C.t.fg,true,true);
+  label(clockJST(new Date(t.referenceAt)),Math.max(L,Math.min(L+W-82,nowX-41)),T-26,82,22,C.t.fg,true,true);
   if(Number.isFinite(t.current)){
     c.setFillColor(new Color(C.t.fg));c.fillEllipse(new Rect(nowX-5,Y(t.current)-5,10,10));
   }
@@ -1575,12 +1581,15 @@ async function showGuide(){
   if(saved){
     a.title="この表示の内容";
     a.message=guideSummary(saved);
+    const hasPlanner=Boolean(saved.t?.planTides);
+    if(hasPlanner)a.addAction("7日間の釣行カレンダー");
     a.addAction("詳しい根拠");
     a.addAction("最新に更新");
     a.addCancelAction("閉じる");
     const choice=await a.presentAlert();
-    if(choice===0){await showFullEvidence(saved);return;}
-    if(choice===1){const w=await buildCurrent(true);await present(w);}
+    if(hasPlanner&&choice===0){await presentTrip(saved);return;}
+    if(choice===(hasPlanner?1:0)){await showFullEvidence(saved);return;}
+    if(choice===(hasPlanner?2:1)){const w=await buildCurrent(true);await present(w);}
     return;
   }
   a.title="表示記録を確認できません";
@@ -1603,13 +1612,83 @@ function fieldForecastLabel(wp){
   const h=forecastClock(wp),old=[wp?.weatherMeta,wp?.marineMeta].some(p=>p?.cacheState==="fallback");
   return (h==="--:--"?"対象時刻不明":h+" 予報")+(old?"（保存）":"");
 }
-function durationToEvent(t){
-  const d=t?.nextEvent?.absoluteMinute-t?.nowMin;
-  if(!Number.isFinite(d)||d<0)return "";
-  const n=Math.round(d);
-  if(!n)return "この時刻";
-  return "あと"+(n>=60?Math.floor(n/60)+"時間":"")+(n%60?n%60+"分":"");
+// Fishing trips are keyed by the target JST calendar date, never by an array offset shared across providers.
+function planDayLabel(key){
+  const d=new Date(key+"T00:00:00+09:00"),z=jstDate(d);
+  return (z.getUTCMonth()+1)+"/"+z.getUTCDate()+"（"+"日月火水木金土"[z.getUTCDay()]+"）";
 }
+function tripSky(code){
+  const names={0:"快晴",1:"晴れ",2:"晴れ・雲あり",3:"曇り",45:"霧",48:"着氷霧",51:"霧雨",53:"霧雨",55:"強い霧雨",56:"着氷性霧雨",57:"着氷性霧雨",61:"小雨",63:"雨",65:"強い雨",66:"着氷性の雨",67:"着氷性の雨",71:"小雪",73:"雪",75:"強い雪",77:"雪あられ",80:"にわか雨",81:"にわか雨",82:"強いにわか雨",85:"にわか雪",86:"強いにわか雪",95:"雷雨",96:"雷雨・ひょう",97:"強い雷雨",99:"強い雷雨・ひょう"};
+  return Number.isInteger(code)?names[code]||"天気不明":"天気不明";
+}
+function tripDaily(payload,key,name,unit){
+  const dates=payload?.daily?.time,vals=payload?.daily?.[name];
+  if(payload?.daily_units?.[name]!==unit||!Array.isArray(dates)||!Array.isArray(vals)||dates.length!==vals.length)return null;
+  const i=dates.indexOf(key);if(i<0||dates.lastIndexOf(key)!==i)return null;
+  const v=vals[i];return Number.isFinite(v)&&v>=0&&(unit!=="%"||v<=100)?v:null;
+}
+function tripWeek(t,wp){
+  const now=new Date(t.referenceAt),w=wp?.evidence?.weather?.payload,m=wp?.evidence?.marine?.payload;
+  return Array.from({length:PLAN_DAYS},(_,i)=>{
+    const target=addDay(now,i),key=dateKey(target),record=t.planTides?.[key];
+    return {key,cycle:tideCycle(target).name,sky:tripSky(tripDaily(w,key,"weather_code","wmo code")),
+      rain:tripDaily(w,key,"precipitation_probability_max","%"),wind:tripDaily(w,key,"wind_speed_10m_max","m/s"),
+      gust:tripDaily(w,key,"wind_gusts_10m_max","m/s"),wave:tripDaily(m,key,"wave_height_max","m"),
+      sunrise:dailySolar(w,key,"sunrise")?.slice(11)||null,sunset:dailySolar(w,key,"sunset")?.slice(11)||null,
+      events:record?.events||null};
+  });
+}
+function tripHours(key,wp){
+  const w=wp?.evidence?.weather?.payload,m=wp?.evidence?.marine?.payload;
+  return Array.from({length:24},(_,h)=>{
+    const stamp=key+"T"+p2(h)+":00",wi=w?.hourly?.time?.indexOf(stamp)??-1,mi=m?.hourly?.time?.indexOf(stamp)??-1;
+    return {time:stamp.slice(11),sky:tripSky(forecastValue(w,"weather_code",wi,"wmo code")),
+      rain:forecastValue(w,"precipitation_probability",wi,"%"),mm:forecastValue(w,"precipitation",wi,"mm"),
+      temp:forecastValue(w,"temperature_2m",wi,"°C"),wind:forecastValue(w,"wind_speed_10m",wi,"m/s"),
+      dir:forecastValue(w,"wind_direction_10m",wi,"°"),gust:forecastValue(w,"wind_gusts_10m",wi,"m/s"),
+      wave:forecastValue(m,"wave_height",mi,"m"),waveDir:forecastValue(m,"wave_direction",mi,"°"),
+      period:forecastValue(m,"wave_period",mi,"s")};
+  });
+}
+function tripLink(id,key){
+  const base=scriptURL("trip");
+  return base&&id?base+"&snapshot="+encodeURIComponent(id)+(validDateKey(key)?"&day="+key:""):base;
+}
+function tripHTML(saved,selected){
+  const {t,wp,r}=saved,week=tripWeek(t,wp),esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),
+    val=(v,u="",digits=1)=>Number.isFinite(v)?v.toFixed(digits)+u:"—";
+  const requested=week.find(d=>d.key===selected);
+  const note=(!wp?.weatherMeta?"天気は未取得。":"")+(!wp?.marineMeta?"波は未取得。":"")+
+    (wp?.weatherMeta?.cacheState==="fallback"?"天気は通信失敗時の保存予報。":"")+(wp?.marineMeta?.cacheState==="fallback"?"波は通信失敗時の保存予報。":"");
+  const groups=(d)=>{const hours=tripHours(d.key,wp);
+    return [0,6,12,18].map(from=>`<details class="hours"><summary>${p2(from)}:00〜${p2(from+5)}:00</summary><div class="hoursBody">${hours.slice(from,from+6).map(h=>`<article><b>${h.time}</b><div><strong>${h.sky}</strong>　${val(h.temp,"℃")}<br>降水 ${val(h.rain,"%",0)} · ${val(h.mm,"mm")}<br>風 ${Number.isFinite(h.dir)?dir8(h.dir)+"から ":""}${val(h.wind,"m/s")} · 突風 ${val(h.gust,"m/s")}<br>波 ${Number.isFinite(h.waveDir)?dir8(h.waveDir)+"から ":""}${val(h.wave,"m")} · 周期 ${val(h.period,"秒")}</div></article>`).join("")}</div></details>`).join("");
+  };
+  const days=week.map(d=>`<details class="day" id="d${d.key}"${requested===d?" open":""}><summary>
+    <span class="head"><b>${planDayLabel(d.key)}</b><span class="cycle">${d.cycle}</span><strong>${d.sky}</strong><span class="chev" aria-hidden="true">⌄</span></span>
+    <span class="minor">降水 ${val(d.rain,"%",0)}　風 ${val(d.wind,"m/s")}　波 ${val(d.wave,"m")}</span></summary>
+    <div class="inside"><p class="minor">${esc(r.station.name)} · ${stampJST(new Date(t.referenceAt))} 作成の予報${note?"<br>"+note:""}</p><p class="section">潮と明るさ</p><div class="events">${d.events?.length?d.events.map(e=>`<span>${e.type==="high"?"満潮":"干潮"} <b>${clockFromAbs(e.minute)}</b> · ${val(e.level,"cm",0)}</span>`).join(""):`<span>${d.events?"満干潮の記載なし":"満干潮時刻は未取得"}</span>`}</div>
+    <p>日の出 <b>${d.sunrise||"—"}</b>　日没 <b>${d.sunset||"—"}</b></p>
+    <p>日最大の突風 <b>${val(d.gust,"m/s")}</b></p><p class="section">時間別予報</p>${groups(d)}<a class="back" href="#week">7日間の一覧へ ↑</a></div></details>`).join("");
+  const ref=r.tideRef,where=esc(tideReferenceLabel(r.station,ref))+(Number.isFinite(ref?.distanceKm)?" · 約"+Math.round(ref.distanceKm)+"km先":"");
+  return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>釣行カレンダー</title>
+  <style>*{box-sizing:border-box}body{margin:0;background:#081c29;color:#f0f7fa;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:42rem;margin:auto;padding:18px 14px 44px}h1{font-size:1.5rem;margin:0}header p,.minor,.info{color:#c4d8e1}.eyebrow,.section{color:#76e4d5;font-weight:700}.eyebrow{font-size:.8rem}.info,header p{font-size:.86rem}.hint{margin:14px 0 7px}.day{background:#123342;border:1px solid #315363;border-radius:12px;margin:8px 0;overflow:hidden}summary{cursor:pointer;list-style:none}summary:focus-visible{outline:2px solid #7af0df;outline-offset:-3px}summary::-webkit-details-marker{display:none}.day>summary{padding:12px}.head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.head b{font-size:1.05rem}.cycle{color:#8cf0e1;font-weight:700}.chev{margin-left:auto}.day[open]>summary .chev{transform:rotate(180deg)}.minor{display:block;margin-top:3px;font-size:.87rem}.inside{padding:0 12px 12px;border-top:1px solid #40606f}.inside p{margin:10px 0}.events{display:flex;flex-wrap:wrap;gap:5px 12px}.hours{background:#0b2735;margin:6px 0;border-radius:6px}.hours summary{padding:10px 12px;font-weight:bold}.hours summary:after{content:" ＋";color:#82dfd4}.hours[open] summary:after{content:" −"}.hoursBody{padding:0 10px}article{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 0;border-top:1px solid #36505f;font-size:.9rem}.back{display:inline-block;color:#8ceadf;padding:6px 0}.note{color:#ffd691}.info{margin-top:18px}.info p{margin:6px 0}</style>
+  <main id="week"><header><span class="eyebrow">TIDE DASH　／　7日間</span><h1>釣行カレンダー</h1><strong>${esc(r.station.name)}</strong>
+  <p>表示作成 ${stampJST(new Date(t.referenceAt))} JST<br>潮位点：${where}</p></header>
+  ${note?`<p class="note">${note}</p>`:""}<p class="hint">日付をタップして、満干潮と時間別予報を確認。</p>
+  <span class="minor">日ごとの天気はその日で最も荒れた天気。降水確率・風速・有義波高は日内最大値です。</span>
+  ${days}<footer class="info"><p>— は未取得。降水量は表示時刻までの1時間分。潮回りは各日0時（日本時間）の月と太陽の位置から算出します。</p><p>潮位：気象庁の天文潮位予測。気象・海況：Open-Meteo の格子予報。</p><p>天気取得：${esc(sourceTimeText(wp?.weatherMeta))}<br>海況取得：${esc(sourceTimeText(wp?.marineMeta))}</p><p>天気格子：${esc(gridDescription(wp?.weatherMeta))}<br>海況格子：${esc(gridDescription(wp?.marineMeta))}</p><p>ウィジェットに表示した時点の予報です。</p></footer></main>
+  ${requested?`<script>document.getElementById("d${requested.key}").scrollIntoView()</script>`:""}</html>`;
+}
+async function presentTrip(saved,key){
+  const web=new WebView();await web.loadHTML(tripHTML(saved,key));await web.present(false);
+}
+async function showTrip(){
+  const saved=readDisplaySnapshot(args.queryParameters?.snapshot);
+  if(!saved?.t?.planTides){const a=new Alert();a.title="釣行カレンダーを開けません";a.message="このウィジェットの表示記録がありません。更新して、日付をタップしてください。";a.addAction("最新に更新");a.addCancelAction("閉じる");
+    if(await a.presentAlert()===0){const w=await buildCurrent(true);await present(w);}return;}
+  await presentTrip(saved,args.queryParameters?.day);
+}
+
 function fieldLarge(w,t,wp,tideRef,snapshot,guideURL,err){
   const ink="#F3F8FA",dim="#C1D6DF",aqua="#71E7DB",panel="#143C4A";
   const row=(parent)=>{const r=parent.addStack();r.layoutHorizontally();r.centerAlignContent();return r;};
@@ -1631,24 +1710,30 @@ function fieldLarge(w,t,wp,tideRef,snapshot,guideURL,err){
   gap(5);const hero=row(w),left=hero.addStack();hero.addSpacer();const right=hero.addStack();left.layoutVertically();right.layoutVertically();
   const level=Number.isFinite(t.current)?Math.round(t.current)+" cm":"未取得";
   txt(left,"予測潮位  "+level,11,dim);txt(left,trend,tight?18:23,state.deltaCm==null?dim:aqua,true);
-  txt(right,next.title+(durationToEvent(t)?"  ·  "+durationToEvent(t):""),11,dim);
+  txt(right,next.title,11,dim);
   txt(right,next.value,tight?18:23,ink,true);if(guideURL)hero.url=guideURL;
   const graphWidth=screen<375?252:screen<=375?280:screen<414?300:321;
-  const graphH=tight?190:226;
+  const graphH=tight?(b?162:190):screen<=390?(b?178:214):(b?206:236);
   const im=w.addImage(graph(t,650,graphH,wp));im.imageSize=new Size(graphWidth,graphWidth*graphH/650);im.applyFittingContentMode();im.centerAlignImage();if(guideURL)im.url=guideURL;
-  gap(3);const meta=row(w);txt(meta,"海況",12,dim,true);meta.addSpacer(5);txt(meta,fieldForecastLabel(wp),11,dim);
-  meta.addSpacer();
+  gap(3);const meta=row(w);txt(meta,fieldForecastLabel(wp),11,dim,true);meta.addSpacer();
   if(Number.isFinite(c?.sst))txt(meta,"海面水温 "+f1(c.sst)+"℃",11,dim);
-  gap(3);const cards=row(w);
-  function card(title,val,unit,dir,key,sub,subUnit){
-    const box=cards.addStack();box.layoutVertically();box.setPadding(4,8,4,8);box.cornerRadius=8;
-    box.size=new Size((graphWidth-6)/2,0);box.backgroundColor=new Color(panel);
-    txt(box,title+(Number.isFinite(dir)?"  ·  "+dir8(dir)+"から":""),11,dim,true);
-    const u=row(box);txt(u,Number.isFinite(val)?f1(val):"未取得",Number.isFinite(val)?(tight?19:23):16,ink,true);if(Number.isFinite(val)){u.addSpacer(3);txt(u,unit,12,dim);}
-    txt(box,key+"  "+(Number.isFinite(sub)?f1(sub)+" "+subUnit:"未取得"),13,ink,true);if(guideURL)box.url=guideURL;
+  const metrics=row(w);metrics.backgroundColor=new Color(panel);metrics.cornerRadius=7;metrics.setPadding(4,6,4,6);
+  for(const [i,[title,v,u]] of [["風速",c?.wind,"m/s"],["突風",c?.windGust,"m/s"],["波高",c?.wave,"m"],["周期",c?.wavePeriod,"秒"]].entries()){
+    if(i)metrics.addSpacer();const item=metrics.addStack();item.layoutVertically();
+    txt(item,title,10,dim);const pair=row(item);txt(pair,Number.isFinite(v)?f1(v):"—",tight?15:17,ink,true);
+    if(Number.isFinite(v)){pair.addSpacer(2);txt(pair,u,10,dim);}
   }
-  card("風速",c?.wind,"m/s",c?.windDir,"突風",c?.windGust,"m/s");cards.addSpacer(6);
-  card("波高",c?.wave,"m",c?.waveDir,"周期",c?.wavePeriod,"秒");
+  if(guideURL)metrics.url=guideURL;
+  const plan=tripWeek(t,wp);gap(5);
+  const week=row(w);txt(week,"釣行カレンダー",13,aqua,true);week.addSpacer();txt(week,(wp?.weatherMeta?.cacheState==="fallback"?"保存予報 · ":"")+"7日間 ›",12,ink,true);
+  week.url=tripLink(snapshot?.id);
+  const strip=row(w);
+  for(const [i,d] of plan.slice(1,4).entries()){
+    if(i)strip.addSpacer(4);const box=strip.addStack();box.layoutVertically();box.setPadding(3,5,3,5);
+    box.size=new Size((graphWidth-8)/3,0);box.cornerRadius=6;box.backgroundColor=new Color(panel);
+    txt(box,planDayLabel(d.key)+" "+d.cycle,tight?10:11,dim);
+    txt(box,d.sky,tight?12:13,ink,true);box.url=tripLink(snapshot?.id,d.key);
+  }
   gap(3);const foot=row(w);
   if(issues.length){txt(foot,"⚠ "+issues[0]+(issues.length>1?" ＋"+(issues.length-1):""),11,C.t.warn,true);}
   else{
@@ -1762,6 +1847,7 @@ async function present(w){
 }
 async function main(){
   const action=args.queryParameters?.action;
+  if(config.runsInApp&&action==="trip"){await showTrip();return null;}
   if(config.runsInApp&&action==="tidehelp"){await showTideHelp();return null;}
   if(config.runsInApp&&action==="guide"){await showGuide();return null;}
   if(config.runsInApp&&action==="settings"){
