@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "stableVersion": "0.12.0",
   "stableURL": "https://raw.githubusercontent.com/48wr9f4wgp-lab/tide-dash/main/app-stable.js",
-  "candidateVersion": "0.20.0-dev.31",
-  "candidateURL": "https://raw.githubusercontent.com/48wr9f4wgp-lab/tide-dash/f090786d7f8d8afe22819a55d891b65d5294f662/app-candidate.js",
+  "candidateVersion": "0.20.0-dev.32",
+  "candidateURL": "https://raw.githubusercontent.com/48wr9f4wgp-lab/tide-dash/6af9eac35024787b48259769a6c186c676e2b2cd/app-candidate.js",
   "candidateEnabled": true,
   "updatedAt": "2026-12-08",
-  "candidateSourceCommit": "f090786d7f8d8afe22819a55d891b65d5294f662",
-  "candidateSHA256": "f24ea7f593269f6b99d26e28225df3557ef647bfd8b1666ce85c4a7311e35a97",
+  "candidateSourceCommit": "6af9eac35024787b48259769a6c186c676e2b2cd",
+  "candidateSHA256": "13e1a05b2c0218323a067254057630422069d4e45be6bc2db70f9bfd581585ed",
   "validationStatus": "AUTOMATED_PASS_DEVICE_PENDING",
-  "previousCandidateVersion": "0.20.0-dev.30",
-  "rollbackManifestPath": "deployments/rollback-v0.20.0-dev.30.json"
+  "previousCandidateVersion": "0.20.0-dev.31",
+  "rollbackManifestPath": "deployments/rollback-v0.20.0-dev.31.json"
 }
