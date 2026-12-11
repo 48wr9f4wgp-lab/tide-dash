@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T13:39:35+00:00",
+  "generatedAt": "2026-12-11T02:35:35+00:00",
   "policy": {
     "officialSourcesOnly": true,
     "absoluteCatchProbability": false,
@@ -48,7 +48,7 @@
       "regionId": "SHIZUOKA_EAST_IZU",
       "sourceType": "official_recent_monthly_set_net",
       "source": "https://fish-exp.pref.shizuoka.jp/02fishery/2-1-1.html",
-      "sourceMonth": "2026-10",
+      "sourceMonth": "2026-11",
       "ranking": [
         {
           "id": "KAMASU",
@@ -68,5 +68,8 @@
       ],
       "note": "伊豆東岸大型定置網の最新公表月実績。商業漁獲を遊漁釣果確率へ変換しない。"
     }
+  },
+  "errors": {
+    "IBARAKI_PACIFIC": "Ibaraki: no numeric Otsu shirasu rows parsed"
   }
 }
