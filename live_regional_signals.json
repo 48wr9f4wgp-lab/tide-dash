@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T02:35:35+00:00",
+  "generatedAt": "2026-12-14T09:32:51+00:00",
   "policy": {
     "officialSourcesOnly": true,
     "absoluteCatchProbability": false,
@@ -12,16 +12,16 @@
       "regionId": "IBARAKI_PACIFIC",
       "sourceType": "official_fresh_bait_context",
       "source": "https://www.pref.ibaraki.jp/nourinsuisan/suishi/kaiyu/funabiki/funabiki-toppage.html",
-      "publishedDate": "2026-12-05",
+      "publishedDate": "2026-12-12",
       "freshBaitContext": {
         "species": "シラス",
         "district": "大津",
         "rows": [
           {
-            "date": "2026-12-05",
-            "boats": 12,
-            "kg": 437.0,
-            "cpueKgPerBoat": 36.4
+            "date": "2026-12-12",
+            "boats": 4,
+            "kg": 67.0,
+            "cpueKgPerBoat": 16.8
           }
         ],
         "rankingEffect": "none",
@@ -68,8 +68,5 @@
       ],
       "note": "伊豆東岸大型定置網の最新公表月実績。商業漁獲を遊漁釣果確率へ変換しない。"
     }
-  },
-  "errors": {
-    "IBARAKI_PACIFIC": "Ibaraki: no numeric Otsu shirasu rows parsed"
   }
 }
