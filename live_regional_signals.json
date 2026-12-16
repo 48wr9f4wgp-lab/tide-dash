@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T09:32:51+00:00",
+  "generatedAt": "2026-12-16T09:30:43+00:00",
   "policy": {
     "officialSourcesOnly": true,
     "absoluteCatchProbability": false,
@@ -12,16 +12,16 @@
       "regionId": "IBARAKI_PACIFIC",
       "sourceType": "official_fresh_bait_context",
       "source": "https://www.pref.ibaraki.jp/nourinsuisan/suishi/kaiyu/funabiki/funabiki-toppage.html",
-      "publishedDate": "2026-12-12",
+      "publishedDate": "2026-12-16",
       "freshBaitContext": {
         "species": "シラス",
         "district": "大津",
         "rows": [
           {
-            "date": "2026-12-12",
-            "boats": 4,
-            "kg": 67.0,
-            "cpueKgPerBoat": 16.8
+            "date": "2026-12-16",
+            "boats": 9,
+            "kg": 391.0,
+            "cpueKgPerBoat": 43.4
           }
         ],
         "rankingEffect": "none",
