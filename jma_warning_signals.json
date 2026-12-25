@@ -88,6 +88,12 @@
       "name": "木更津市",
       "warnings": [
         {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
           "code": "14",
           "name": "雷注意報",
           "severity": 1,
@@ -150,6 +156,12 @@
       "name": "富津市",
       "warnings": [
         {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
           "code": "14",
           "name": "雷注意報",
           "severity": 1,
@@ -208,11 +220,25 @@
     },
     "1420500": {
       "name": "藤沢市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
     },
     "1420600": {
       "name": "小田原市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
     },
     "1421000": {
       "name": "三浦市",
@@ -227,91 +253,181 @@
     },
     "1438300": {
       "name": "真鶴町",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
     },
     "1510000": {
       "name": "新潟市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "1520200": {
       "name": "長岡市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "1520500": {
       "name": "柏崎市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "1521200": {
       "name": "村上市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "1521600": {
       "name": "糸魚川市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "1522200": {
       "name": "上越市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "1522400": {
       "name": "佐渡市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1530700": {
       "name": "聖籠町",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "発表"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "発表"
+        }
+      ]
     },
     "2210001": {
       "name": "静岡市南部",
       "warnings": [
         {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
           "status": "継続"
         }
       ]
     },
     "2220300": {
       "name": "沼津市",
-      "warnings": [
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
-        }
-      ]
+      "warnings": []
     },
     "2220500": {
       "name": "熱海市",
-      "warnings": [
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
-        }
-      ]
+      "warnings": []
     },
     "2220800": {
       "name": "伊東市",
-      "warnings": [
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
-        }
-      ]
+      "warnings": []
     },
     "2221200": {
       "name": "焼津市",
       "warnings": [
         {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
           "status": "継続"
         }
       ]
@@ -324,33 +440,20 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
-        },
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
         }
       ]
     },
     "2222200": {
       "name": "伊豆市",
-      "warnings": [
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
-        }
-      ]
+      "warnings": []
     },
     "2222300": {
       "name": "御前崎市",
       "warnings": [
         {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
           "status": "継続"
         }
       ]
@@ -363,12 +466,6 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
-        },
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
         }
       ]
     },
@@ -379,12 +476,6 @@
           "code": "16",
           "name": "波浪注意報",
           "severity": 2,
-          "status": "継続"
-        },
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
           "status": "継続"
         }
       ]
@@ -397,12 +488,6 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
-        },
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
         }
       ]
     },
@@ -414,17 +499,11 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
-        },
-        {
-          "code": "14",
-          "name": "雷注意報",
-          "severity": 1,
-          "status": "継続"
         }
       ]
     }
   },
-  "generatedAt": "2026-12-25T01:40:50Z",
+  "generatedAt": "2026-12-25T08:06:37Z",
   "policy": {
     "aggregateCurrentState": true,
     "clientRelevantWarningCodes": [
@@ -443,14 +522,14 @@
   "schemaVersion": 2,
   "source": {
     "agency": "気象庁",
-    "atomUpdated": "2026-12-25T01:30:56Z",
+    "atomUpdated": "2026-12-25T08:02:19Z",
     "controlTitle": "気象警報・注意報（Ｒ０６）（集約通報）",
-    "entryURL": "https://www.data.jma.go.jp/developer/xml/data/20261225013100_0_VPWS50_010000.xml",
+    "entryURL": "https://www.data.jma.go.jp/developer/xml/data/20261225080227_0_VPWS50_010000.xml",
     "feedURL": "https://www.data.jma.go.jp/developer/xml/feed/regular_l.xml",
     "kind": "JMA Pull disaster XML",
     "product": "VPWS50",
     "publishingOffice": "気象庁",
-    "reportDatetime": "2026-12-25T10:30:00+09:00"
+    "reportDatetime": "2026-12-25T17:00:00+09:00"
   },
   "targetAreaCount": 41
 }
