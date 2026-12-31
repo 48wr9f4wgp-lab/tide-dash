@@ -2,27 +2,105 @@
   "areas": {
     "0820200": {
       "name": "日立市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0821500": {
       "name": "北茨城市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0822100": {
       "name": "ひたちなか市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0822200": {
       "name": "鹿嶋市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0823200": {
       "name": "神栖市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "0830900": {
       "name": "大洗町",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
+        }
+      ]
     },
     "1220200": {
       "name": "銚子市",
@@ -31,6 +109,12 @@
           "code": "16",
           "name": "波浪注意報",
           "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
           "status": "継続"
         }
       ]
@@ -43,6 +127,12 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
         }
       ]
     },
@@ -53,6 +143,12 @@
           "code": "16",
           "name": "波浪注意報",
           "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
           "status": "継続"
         }
       ]
@@ -65,6 +161,12 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
         }
       ]
     },
@@ -75,6 +177,12 @@
           "code": "16",
           "name": "波浪注意報",
           "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
           "status": "継続"
         }
       ]
@@ -87,6 +195,12 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
         }
       ]
     },
@@ -97,6 +211,12 @@
           "code": "16",
           "name": "波浪注意報",
           "severity": 2,
+          "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
           "status": "継続"
         }
       ]
@@ -109,6 +229,12 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
         }
       ]
     },
@@ -120,34 +246,39 @@
           "name": "波浪注意報",
           "severity": 2,
           "status": "継続"
+        },
+        {
+          "code": "14",
+          "name": "雷注意報",
+          "severity": 1,
+          "status": "継続"
         }
       ]
     },
     "1410012": {
       "name": "横浜市南部",
-      "warnings": []
-    },
-    "1420100": {
-      "name": "横須賀市",
       "warnings": [
         {
           "code": "16",
           "name": "波浪注意報",
           "severity": 2,
+          "status": "継続"
+        }
+      ]
+    },
+    "1420100": {
+      "name": "横須賀市",
+      "warnings": [
+        {
+          "code": "07",
+          "name": "波浪警報",
+          "severity": 3,
           "status": "継続"
         }
       ]
     },
     "1420500": {
       "name": "藤沢市",
-      "warnings": []
-    },
-    "1420600": {
-      "name": "小田原市",
-      "warnings": []
-    },
-    "1421000": {
-      "name": "三浦市",
       "warnings": [
         {
           "code": "16",
@@ -157,13 +288,48 @@
         }
       ]
     },
+    "1420600": {
+      "name": "小田原市",
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
+    },
+    "1421000": {
+      "name": "三浦市",
+      "warnings": [
+        {
+          "code": "07",
+          "name": "波浪警報",
+          "severity": 3,
+          "status": "継続"
+        }
+      ]
+    },
     "1438300": {
       "name": "真鶴町",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
     },
     "1510000": {
       "name": "新潟市",
       "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
         {
           "code": "14",
           "name": "雷注意報",
@@ -176,6 +342,12 @@
       "name": "長岡市",
       "warnings": [
         {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
           "code": "14",
           "name": "雷注意報",
           "severity": 1,
@@ -186,6 +358,12 @@
     "1520500": {
       "name": "柏崎市",
       "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
         {
           "code": "14",
           "name": "雷注意報",
@@ -198,6 +376,12 @@
       "name": "村上市",
       "warnings": [
         {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
           "code": "14",
           "name": "雷注意報",
           "severity": 1,
@@ -209,6 +393,12 @@
       "name": "糸魚川市",
       "warnings": [
         {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
           "code": "14",
           "name": "雷注意報",
           "severity": 1,
@@ -219,6 +409,12 @@
     "1522200": {
       "name": "上越市",
       "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
         {
           "code": "14",
           "name": "雷注意報",
@@ -248,6 +444,12 @@
       "name": "聖籠町",
       "warnings": [
         {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        },
+        {
           "code": "14",
           "name": "雷注意報",
           "severity": 1,
@@ -272,11 +474,25 @@
     },
     "2220500": {
       "name": "熱海市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
     },
     "2220800": {
       "name": "伊東市",
-      "warnings": []
+      "warnings": [
+        {
+          "code": "16",
+          "name": "波浪注意報",
+          "severity": 2,
+          "status": "継続"
+        }
+      ]
     },
     "2221200": {
       "name": "焼津市",
@@ -360,7 +576,7 @@
       ]
     }
   },
-  "generatedAt": "2026-12-31T16:57:44Z",
+  "generatedAt": "2026-12-31T22:27:27Z",
   "policy": {
     "aggregateCurrentState": true,
     "clientRelevantWarningCodes": [
@@ -379,14 +595,14 @@
   "schemaVersion": 2,
   "source": {
     "agency": "気象庁",
-    "atomUpdated": "2026-12-31T16:51:00Z",
+    "atomUpdated": "2026-12-31T22:20:52Z",
     "controlTitle": "気象警報・注意報（Ｒ０６）（集約通報）",
-    "entryURL": "https://www.data.jma.go.jp/developer/xml/data/20261231165106_0_VPWS50_010000.xml",
+    "entryURL": "https://www.data.jma.go.jp/developer/xml/data/20261231222101_0_VPWS50_010000.xml",
     "feedURL": "https://www.data.jma.go.jp/developer/xml/feed/regular_l.xml",
     "kind": "JMA Pull disaster XML",
     "product": "VPWS50",
     "publishingOffice": "気象庁",
-    "reportDatetime": "2027-01-01T01:50:00+09:00"
+    "reportDatetime": "2027-01-01T07:20:00+09:00"
   },
   "targetAreaCount": 41
 }
